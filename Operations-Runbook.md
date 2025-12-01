@@ -37,27 +37,32 @@ vframetest -w 4K-24bit -t 4 -n 1000 test-data
 
 ---
 
-## Real-Time Monitoring (v25.14.0+)
+## Real-Time Monitoring & Additional Features
 
-### TUI Dashboard
+### TUI Dashboard (Planned for Phase 4A - In Development)
 
-```bash
-vframetest --tui -w 4K-24bit -t 4 -n 10000 test-data
-```
-
-**Display Features:**
-- Real-time throughput (MiB/s)
-- Live IOPS (I/O operations per second)
-- Latency percentiles (P50, P95, P99)
-- Trend indication (improving/stable/degrading)
-- Frame counter and progress
-- I/O mode (Direct vs Buffered)
-
-**Keyboard Controls:**
-- `Space`: Pause/resume test
-- `q`: Quit
-- `?`: Show help
-- Arrow keys: Navigate options
+> **Status**: TUI Dashboard is planned for Phase 4A but not yet available in v25.14.0
+>
+> When implemented, it will support:
+> ```bash
+> vframetest --tui -w 4K-24bit -t 4 -n 10000 test-data
+> ```
+>
+> **Planned Features:**
+> - Real-time throughput (MiB/s) display
+> - Live IOPS (I/O operations per second) tracking
+> - Latency percentiles (P50, P95, P99) with sparklines
+> - Trend indication (improving/stable/degrading)
+> - Frame counter and progress bar
+> - I/O mode tracking (Direct vs Buffered)
+>
+> **Planned Keyboard Controls:**
+> - `Space`: Pause/resume test
+> - `q`: Quit
+> - `?`: Show help
+> - Arrow keys: Navigate options
+>
+> **Track development**: See [[Version-Comparison-Matrix]] for timeline of Phase 4A/4B/4C
 
 ---
 
@@ -263,19 +268,26 @@ vframetest -w 4K-24bit -n 100 test-data 2>&1 | grep -i error
 - Network unavailable (NFS/SMB)
 - Hardware failure
 
-### TUI Not Displaying (v25.14.0+)
+### Current Supported Output Modes (v25.14.0)
 
-**Cause:** Terminal doesn't support ANSI codes
+**Available output formats:**
+- **Text output** (default) - Human-readable terminal output
+- **CSV output** (`--csv result.csv`) - Spreadsheet-friendly format
+- **JSON output** (`--json result.json`) - Machine-readable format
 
-**Solution:**
+**Examples:**
 ```bash
-# Set terminal type
-export TERM=xterm-256color
-vframetest --tui -w 4K-24bit -n 100 test-data
+# Default text output
+vframetest -w 4K-24bit -n 100 test-data
 
-# Or use text output
-vframetest -w 4K-24bit -n 100 test-data  # No --tui flag
+# CSV export
+vframetest --csv results.csv -w 4K-24bit -n 100 test-data
+
+# JSON export
+vframetest --json results.json -w 4K-24bit -n 100 test-data
 ```
+
+**Note**: Interactive TUI dashboard (--tui flag) is planned for a future Phase 4A release and is not yet available in v25.14.0.
 
 **Note:** TUI is not available on Windows; use text output instead.
 

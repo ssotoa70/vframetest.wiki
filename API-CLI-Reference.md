@@ -157,26 +157,24 @@ vframetest --list-profiles-filter 4K
 
 ---
 
-## TUI Options
+## Planned Features (In Development)
 
-### `--tui`
+### TUI Dashboard (--tui flag) – Planned for Phase 4A
 
-Enable Terminal User Interface (real-time dashboard).
-
-**Since:** v25.14.0
-
-**Example:**
-```bash
-vframetest --tui -w 4K-24bit -n 10000 test-data
-```
-
-**Features:**
-- Real-time throughput (MiB/s)
-- Live IOPS
-- Latency percentiles
-- Keyboard controls (Space: pause, q: quit, ?: help)
-
-**Not available on Windows** (graceful fallback to text output).
+> **Status**: The `--tui` flag for Terminal User Interface (real-time dashboard) is planned for a future Phase 4A release and is **NOT YET AVAILABLE** in v25.14.0.
+>
+> When implemented, it will provide:
+> - Real-time throughput (MiB/s) display
+> - Live IOPS and latency percentiles
+> - Interactive keyboard controls
+> - Pause/resume capability
+>
+> **Planned usage:**
+> ```bash
+> vframetest --tui -w 4K-24bit -n 10000 test-data
+> ```
+>
+> **Track development**: See [[Version-Comparison-Matrix]] for Phase 4A/4B/4C timeline
 
 ---
 
@@ -230,13 +228,15 @@ vframetest --json benchmark.json \
   /mnt/production-storage
 ```
 
-### Real-Time Monitoring
+### Real-Time Monitoring (with JSON Export)
 
 ```bash
-vframetest --tui --json results.json \
+vframetest --json results.json \
   -w 4K-24bit -t 4 -n 5000 \
   /mnt/nfs-storage
 ```
+
+> **Note**: Interactive TUI dashboard (`--tui` flag) is planned for Phase 4A and not yet available. Use JSON export and external tools for analysis.
 
 ### Professional Archive Testing
 
