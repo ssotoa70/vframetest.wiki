@@ -47,7 +47,8 @@ Welcome to the vframetest Wiki—a comprehensive knowledge base for storage perf
 - **[[Troubleshooting]]** – Common issues and solutions
 - **[[API-CLI-Reference]]** – Complete command-line documentation
 
-### For Reference
+### For Reference & History
+- **[[Version-Comparison-Matrix]]** – Complete feature evolution: Original tframetest → v25.14.0
 - **[[Security-and-Compliance]]** – Data handling and compliance
 - **[[Glossary]]** – Terms, acronyms, and definitions
 
