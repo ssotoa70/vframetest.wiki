@@ -48,7 +48,8 @@ Welcome to the vframetest Wiki—a comprehensive knowledge base for storage perf
 - **[[API-CLI-Reference]]** – Complete command-line documentation
 
 ### For Reference & History
-- **[[Version-Comparison-Matrix]]** – Complete feature evolution: Original tframetest → v25.14.0
+- **[[Phase-4A-TUI-Implementation]]** – Phase 4A complete implementation details
+- **[[Version-Comparison-Matrix]]** – Complete feature evolution: Original tframetest → v25.15.0
 - **[[Security-and-Compliance]]** – Data handling and compliance
 - **[[Glossary]]** – Terms, acronyms, and definitions
 
@@ -64,31 +65,38 @@ vframetest evolves through phases that add new capabilities and improve stabilit
 | **Phase 2** | ✅ Complete | v25.12.0 | Graceful I/O fallback, enhanced output (CSV/JSON), error export |
 | **Phase 3** | ✅ Complete | v25.13.0 | NFS/SMB optimization detection, performance trend analysis |
 | **v25.13.1** | ✅ Complete | v25.13.1 | DPX/EXR professional frame profiles, profile filtering |
-| **Phase 4A** | ✅ Complete | v25.14.0 | **TUI Real-Time Dashboard, interactive monitoring** |
-| **Phase 4B** | 🚀 In Dev | `feat/phase4b-cross-platform` | REST API, data export, platform refinements |
-| **Phase 4C** | 🚀 In Dev | `feat/phase4c-testing-refinements` | Enhanced testing infrastructure, HTML reports |
+| **Phase 4A** | ✅ Complete | v25.15.0 | **TUI Real-Time Dashboard, interactive monitoring** |
+| **Phase 4B** | 🚀 In Dev | `feat/phase4b-rest-api` | REST API, programmatic access, 12+ endpoints |
+| **Phase 4C** | 🚀 In Dev | `feat/phase4c-enhancements` | Web dashboard, advanced analytics |
 
 ---
 
-## Latest Release: v25.14.0 – Phase 4A TUI Dashboard
+## Latest Release: v25.15.0 – Phase 4A TUI Dashboard Complete ✅
 
 **What's New:**
 
 ✅ **Terminal User Interface (TUI)** for real-time test monitoring
-- Live throughput and IOPS display
-- Latency percentiles (P50, P95, P99) with sparkline visualization
-- I/O mode tracking (Direct vs Buffered)
-- Keyboard navigation and controls
+- Live progress tracking with ETA estimation
+- Throughput and IOPS display (MiB/s, ops/sec)
+- Latency analysis (P50, P95, P99, P999 percentiles)
+- I/O mode tracking and statistics (Direct vs Buffered)
+- Keyboard navigation and interactive controls
+- Multiple dashboard views (Dashboard, History, Latency, Config)
+- Graceful fallback on unsupported terminals
 
-✅ **Architecture Evolution**
+✅ **Architecture & Integration**
 - Modular TUI system (core, state management, rendering, input)
+- Zero external dependencies (ANSI escape codes only)
 - Thread-safe atomic operations (<1% performance overhead)
-- Professional, cross-platform rendering
+- Professional cross-platform rendering
+- Works over SSH connections
+- Terminal auto-detection with intelligent fallback
 
 ✅ **Professional Frame Formats** (v25.13.1)
-- DPX 10/12-bit uncompressed profiles
-- EXR half/float-precision profiles
+- DPX 10/12-bit uncompressed profiles (4 profiles)
+- EXR half/float-precision profiles (6 profiles)
 - Profile filtering for quick selection
+- Byte size display (raw + aligned)
 
 ---
 
@@ -96,11 +104,11 @@ vframetest evolves through phases that add new capabilities and improve stabilit
 
 | Version | Release Date | Highlights |
 |---------|--------------|-----------|
-| [v25.14.0](https://github.com/ssotoa70/vframetest/releases/tag/v25.14.0) | 2025-11-30 | Phase 4A TUI Dashboard, real-time monitoring |
+| [v25.15.0](https://github.com/ssotoa70/vframetest/releases/tag/v25.15.0) | 2025-12-01 | Phase 4A TUI Complete - Real-time dashboard, interactive monitoring |
+| [v25.14.0](https://github.com/ssotoa70/vframetest/releases/tag/v25.14.0) | 2025-11-30 | Phase 4A Planning, TUI Framework (Pre-release) |
 | [v25.13.1](https://github.com/ssotoa70/vframetest/releases/tag/v25.13.1) | 2025-11-30 | DPX/EXR profiles, profile filtering |
 | [v25.13.0](https://github.com/ssotoa70/vframetest/releases/tag/v25.13.0) | 2025-11-28 | Phase 3: NFS/SMB detection, trend analysis |
 | [v25.12.0](https://github.com/ssotoa70/vframetest/releases/tag/v25.12.0) | 2025-11-28 | Phase 2: I/O fallback, enhanced output |
-| [v25.11.23](https://github.com/ssotoa70/vframetest/releases/tag/v25.11.23) | 2025-11-28 | Phase 1: Error tracking, metrics, filesystem detection |
 
 **→ See [GitHub Releases](https://github.com/ssotoa70/vframetest/releases) for complete history**
 
@@ -135,7 +143,7 @@ Real-time tracking of throughput (MiB/s), IOPS, latency percentiles, and trend a
 ### 2. Verify Installation
 ```bash
 vframetest --version
-# Output: vframetest v25.14.0
+# Output: vframetest v25.15.0
 ```
 
 ### 3. Run Your First Test
@@ -146,12 +154,15 @@ vframetest -w FULLHD-24bit -n 100 test-data
 
 For complete examples, see **[[Operations-Runbook]]**.
 
-### 4. Explore the TUI (v25.14.0+)
+### 4. Explore the TUI (v25.15.0 - Phase 4A)
 ```bash
+# Enable real-time TUI dashboard
 vframetest --tui -w 4K-24bit -n 1000 test-data
 ```
 
-Real-time dashboard with live metrics—see Phase 4A features above.
+Beautiful real-time dashboard with live metrics, interactive controls, and multiple views—see Phase 4A features above.
+
+For more info: **[[Phase-4A-TUI-Implementation]]**
 
 ---
 
