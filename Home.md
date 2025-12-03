@@ -34,6 +34,7 @@ Welcome to the vframetest Wiki—a comprehensive knowledge base for storage perf
 
 ### For New Users
 - **[[Installation-and-Deployment]]** – Get vframetest up and running
+- **[[Parameter-Reference]]** – ⭐ **Complete guide to all command-line parameters with examples**
 - **[[Operations-Runbook]]** – Run your first tests with examples
 - **[[Glossary]]** – Understand key terms and concepts
 
@@ -45,7 +46,8 @@ Welcome to the vframetest Wiki—a comprehensive knowledge base for storage perf
 ### For Operations
 - **[[Operations-Runbook]]** – Operational procedures and best practices
 - **[[Troubleshooting]]** – Common issues and solutions
-- **[[API-CLI-Reference]]** – Complete command-line documentation
+- **[[Parameter-Reference]]** – ⭐ **Complete parameter reference with examples**
+- **[[API-CLI-Reference]]** – API and CLI documentation
 
 ### For Reference & History
 - **[[Phase-4A-TUI-Implementation]]** – Phase 4A complete implementation details
